@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WoodenHome - Beautiful Wooden Furniture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HOME PAGE -->
+    <div id="homePage" class="page active">
+        <header>
+            <div class="header-content">
+                <div class="logo" onclick="showPage('homePage')">
+                    <img src="logoreal.png" alt="Logo"><span class="logo-text">WoodenHome</span>
+                </div>
+                <nav>
+                    <a onclick="scrollToSection('home')" id="nav-home" class="active-nav">Home</a>
+                    <a onclick="showPage('productsPage');" id="nav-shop">Shop</a>
+                    <a onclick="scrollToSection('about')" id="nav-about">About</a>
+                    <a onclick="scrollToSection('contact')" id="nav-contact">Contact</a>
+                </nav>
+                <button class="shop-btn" onclick="showPage('productsPage')">Shop Now</button>
+            </div>
+        </header>
+
+        <section class="hero" id="homeSection">
+            <div class="hero-content">
+                <h1>Beautiful Wooden Furniture <span style="color: #b45309;">for Your Home</span></h1>
+                <p>Crafted with passion and style to your space</p>
+                <button class="shop-btn" onclick="showPage('productsPage')">Shop Now</button>
+            </div>
+            <div class="hero-image">
+                <img src="house.jpg" alt="Furniture">
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Quality Craftsmanship</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Shipping</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>24/5 Support</h3>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="aboutSection" class="content-section">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>🏠 About Wooden Street</h2>
+                    <p>Welcome to Wooden Street, where craftsmanship meets elegance. Since 2010, we've been dedicated to creating beautiful, sustainable wooden furniture that transforms houses into homes. Our artisans use only the finest quality wood, sourced responsibly from sustainable forests. Each piece is handcrafted with attention to detail, ensuring durability and timeless beauty. We believe that furniture should tell a story – your story. That's why we offer customization options to make each piece uniquely yours.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contactSection" class="content-section">
+            <h2 style="text-align: center; font-size: 30px;">📞 Get In Touch</h2>
+            <p style="text-align: center; margin: 20px 0;">We'd love to hear from you. Reach out to us through any of the following channels.</p>
+            <div class="contact-grid">
+                <div class="contact-card" onclick="openStoreLocation()">
+                    <div class="icon">📍</div>
+                    <h3>Visit Us</h3>
+                    <p>123 Furniture Lane<br>Wood City, Karaikudi</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p>+91 5564567<br>Mon-Sat: 9AM - 8PM</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p>info@woodenstreet.com<br>support@woodenstreet.com</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>© 2025 WoodenHome. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="productsPage" class="page">
+        <header>
+            <div class="header-content">
+                <div class="logo" onclick="showPage('homePage')">
+                    <img src="logoreal.png" alt="Logo"><span class="logo-text">WoodenHome</span>
+                </div>
+                <div id="authSection">
+                    <span class="login-link" onclick="openLoginModal()">Login / Signup</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search furniture..." oninput="filterProducts()">
+            </div>
+        </div>
+
+        <div class="promo-banner">
+            <div class="promo-icon">🎉</div>
+            <div class="promo-text">
+                <h3>Get Extra Upto ₹25,000* OFF</h3>
+                <p>On Visiting Your Nearest Store</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb" id="breadcrumb">
+            <span>All Products</span>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid"></div>
+
+        <section class="bestsellers-section">
+            <div class="section-header">
+                <h2 id="productsTitle">All Products</h2>
+                <button class="view-all-btn" id="resetBtn" style="display: none;" onclick="resetFilters()">Show All</button>
+            </div>
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>😕 No products found. Try a different search term.</p>
+            </div>
+            <div class="products-grid" id="allProducts"></div>
+        </section>
+
+        <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+            <h2>Welcome Back!</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #92400e;">Login to your account</p>
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                <span class="error-msg" id="loginEmailError"></span>
+            </div>
+            <div class="form-group">
+                <label>Password <span class="required">*</span></label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <span class="error-msg" id="loginPasswordError"></span>
+            </div>
+            <button type="button" class="submit-btn" onclick="handleLogin()">Login</button>
+            <p class="switch-text">Don't have an account? <span onclick="switchToSignup()">Sign Up</span></p>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('signupModal')">×</button>
+            <h2>Create Account</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #92400e;">Join WoodenHome today</p>
+            <div class="form-group">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text" id="signupName" placeholder="Enter your name" required>
+                <span class="error-msg" id="signupNameError"></span>
+            </div>
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                <span class="error-msg" id="signupEmailError"></span>
+            </div>
+            <div class="form-group">
+                <label>Password <span class="required">*</span></label>
+                <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)" required minlength="6">
+                <span class="error-msg" id="signupPasswordError"></span>
+            </div>
+            <button type="button" class="submit-btn" onclick="handleSignup()">Sign Up</button>
+            <p class="switch-text">Already have an account? <span onclick="switchToLogin()">Login</span></p>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal product-modal">
+            <button class="modal-close" onclick="closeModal('productModal')">×</button>
+            <div id="productDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal success-modal">
+            <div class="success-icon">✅</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase!</p>
+            <div class="order-details" id="orderDetails"></div>
+            <button class="submit-btn" onclick="closeSuccessAndReset()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // ============ DATA ============
+        const products = [
+            { id: 1, name: 'Luxe Wooden Sofa', price: 850, discount: '53% OFF', image: 'image/sofa 1.jpeg', category: 'Sofas', description: 'Premium teak wood sofa with cushioned seats' },
+            { id: 2, name: 'Classic 3-Seater Sofa', price: 1200, discount: '40% OFF', image: 'image/sofa.jpeg', category: 'Sofas', description: 'Elegant 3-seater with carved armrests' },
+            { id: 3, name: 'L-Shape Corner Sofa', price: 1500, discount: '35% OFF', image: 'image/sofa 3.jpeg', category: 'Sofas', description: 'Modern L-shape design for spacious living' },
+            { id: 4, name: 'Modern L-Shape Sofa', price: 1500, discount: '35% OFF', image: 'image/sofa 5.jpeg', category: 'Sofas', description: 'Modern L-shape design for spacious living' },
+            { id: 5, name: 'Coffee Table Set', price: 350, discount: '35% OFF', image: 'image/table 6.jpeg', category: 'Living', description: 'Stylish coffee table with storage' },
+            { id: 6, name: 'TV Unit Cabinet', price: 550, discount: '45% OFF', image: 'image/tv.jpeg', category: 'Living', description: 'Entertainment unit with drawers' },
+            { id: 7, name: 'Modern TV Unit', price: 550, discount: '45% OFF', image: 'image/tv 2.jpeg', category: 'Living', description: 'Entertainment unit with drawers' },
+            { id: 8, name: 'Bookshelf Rack', price: 420, discount: '30% OFF', image: 'image/shelf 2.jpeg', category: 'Living', description: 'Multi-tier wooden bookshelf' },
+            { id: 9, name: 'King Size Bed', price: 1200, discount: '30% OFF', image: 'image/cot 1.jpg', category: 'Bedroom', description: 'Luxurious king bed with headboard' },
+            { id: 10, name: 'Premium King Bed', price: 1200, discount: '30% OFF', image: 'image/cot 5.jpeg', category: 'Bedroom', description: 'Bed with headboard' },
+            { id: 11, name: 'Queen Bed Frame', price: 950, discount: '25% OFF', image: 'image/cot 3.jpeg', category: 'Bedroom', description: 'Classic queen size wooden bed' },
+            { id: 12, name: 'Wardrobe Cabinet', price: 1100, discount: '40% OFF', image: 'image/table 2.jpeg', category: 'Bedroom', description: '3-door wardrobe with mirror' },
+            { id: 13, name: 'Bedside Table', price: 180, discount: '20% OFF', image: 'image/table 1.jpeg', category: 'Bedroom', description: 'Compact bedside with drawer' },
+            { id: 14, name: 'Premium Mattress', price: 600, discount: '50% OFF', image: 'image/mattress.jpeg', category: 'Mattress', description: 'Orthopedic memory foam mattress' },
+            { id: 15, name: 'Spring Mattress', price: 450, discount: '35% OFF', image: 'image/mattress2.jpeg', category: 'Mattress', description: 'Comfortable spring mattress' },
+            { id: 16, name: '6-Seater Dining Set', price: 1400, discount: '40% OFF', image: 'image/dining 6.jpeg', category: 'Dining', description: 'Complete dining set with chairs' },
+            { id: 17, name: '4-Seater Dining Table', price: 800, discount: '30% OFF', image: 'image/dining 4.jpeg', category: 'Dining', description: 'Compact dining table' },
+            { id: 18, name: 'Dining Chair', price: 150, discount: '25% OFF', image: 'image/chair.jpeg', category: 'Dining', description: 'Cushioned dining chair' },
+            { id: 19, name: 'Storage Cabinet', price: 650, discount: '55% OFF', image: 'image/storage 1.jpeg', category: 'Storage', description: 'Multi-purpose storage unit' },
+            { id: 20, name: 'Shoe Rack', price: 280, discount: '40% OFF', image: 'image/shoe.jpeg', category: 'Storage', description: '5-tier shoe organizer' },
+            { id: 21, name: 'Wooden Shoe Rack', price: 280, discount: '40% OFF', image: 'image/table 5.jpeg', category: 'Storage', description: 'Shoe organizer' },
+            { id: 22, name: 'Office Desk', price: 550, discount: '45% OFF', image: 'image/comstudy.jpeg', category: 'Study & Office', description: 'Spacious work desk' },
+            { id: 23, name: 'Study Table', price: 380, discount: '30% OFF', image: 'image/study table.jpeg', category: 'Study & Office', description: 'Student study table with drawers' },
+            { id: 24, name: 'Office Chair', price: 320, discount: '35% OFF', image: 'image/office chair.jpeg', category: 'Study & Office', description: 'Ergonomic office chair' },
+            { id: 25, name: 'Garden Bench', price: 450, discount: '30% OFF', image: 'image/table 7.jpeg', category: 'Outdoor', description: 'Weather-resistant garden bench' },
+            { id: 26, name: 'Balcony Chair Set', price: 380, discount: '25% OFF', image: 'image/balcony.jpeg', category: 'Outdoor', description: 'Compact balcony furniture' },
+            { id: 27, name: 'Wall Decor', price: 85, discount: '20% OFF', image: 'image/decor 3.jpeg', category: 'Decor', description: 'Wooden base table lamp' },
+            { id: 28, name: 'Wall Shelf', price: 120, discount: '15% OFF', image: 'image/decor 2.jpeg', category: 'Decor', description: 'Decorative wall mount shelf' },
+            { id: 29, name: 'Decorative Shelf', price: 120, discount: '15% OFF', image: 'image/decor 1.jpeg', category: 'Decor', description: 'Decorative wall mount shelf' },
+            { id: 30, name: 'Modern Wall Shelf', price: 95, discount: '25% OFF', image: 'image/table 4.jpeg', category: 'Decor', description: 'Wall mount shelf' },
+        ];
+
+        const categories = [
+            { name: 'Sofas', icon: 'image/sofa.jpeg' },
+            { name: 'Living', icon: 'image/tv.jpeg' },
+            { name: 'Bedroom', icon: 'image/cot 1.jpg' },
+            { name: 'Mattress', icon: 'image/mattress.jpeg' },
+            { name: 'Dining', icon: 'image/dining 6.jpeg' },
+            { name: 'Storage', icon: 'image/storage 1.jpeg' },
+            { name: 'Study & Office', icon: 'image/study table.jpeg' },
+            { name: 'Outdoor', icon: 'image/balcony.jpeg' },
+            { name: 'Decor', icon: 'image/decor 1.jpeg' }
+        ];
+
+        // ============ STATE VARIABLES ============
+        let currentUser = null;
+        let selectedCategory = null;
+        let selectedProduct = null;
+        let quantity = 1;
+
+        // ============ PAGE NAVIGATION ============
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (pageId === 'productsPage') {
+                renderCategories();
+                renderProducts('allProducts', products);
+                document.getElementById('searchInput').value = '';
+                resetFilters();
+                checkAuth();
+            }
+        }
+
+        // Scroll to section on home page
+        function scrollToSection(sectionId) {
+            setActiveNav(sectionId);
+            
+            if (sectionId === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const section = document.getElementById(sectionId + 'Section');
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        function setActiveNav(navId) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-nav'));
+            const navElement = document.getElementById('nav-' + navId);
+            if (navElement) navElement.classList.add('active-nav');
+        }
+
+        function openStoreLocation() {
+            const address = "100 Feet Road, Karaikudi, Sivagangai District, Tamil Nadu";
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // ============ RENDER FUNCTIONS ============
+        function renderProducts(containerId, productsToRender) {
+            const container = document.getElementById(containerId);
+            const noResults = document.getElementById('noResults');
+            
+            if (productsToRender.length === 0) {
+                container.innerHTML = '';
+                if (noResults) noResults.style.display = 'block';
+                return;
+            }
+            
+            if (noResults) noResults.style.display = 'none';
+            
+            container.innerHTML = productsToRender.map(product => `
+                <div class="product-card" onclick="openProductModal(${product.id})">
+                    <div class="product-image">
+                        ${product.image ? `<img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` : `<div style="font-size: 60px;">📦</div>`}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-footer">
+                            <div class="product-price">$${product.price}</div>
+                            <div class="product-discount">${product.discount}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesGrid');
+            container.innerHTML = categories.map(cat => `
+                <div class="category-card ${selectedCategory === cat.name ? 'selected' : ''}" 
+                     onclick="filterByCategory('${cat.name}')">
+                    <div class="category-icon">
+                        <img src="${cat.icon}" alt="${cat.name}">
+                    </div>
+                    <div class="category-name">${cat.name}</div>
+                </div>
+            `).join('');
+        }
+
+        // ============ FILTER FUNCTIONS ============
+        function filterByCategory(categoryName) {
+            selectedCategory = categoryName;
+            const filtered = products.filter(p => p.category === categoryName);
+            
+            document.getElementById('productsTitle').textContent = categoryName;
+            document.getElementById('resetBtn').style.display = 'block';
+            document.getElementById('breadcrumb').innerHTML = `
+                <span onclick="resetFilters()">All Products</span> / <span>${categoryName}</span>
+            `;
+            document.getElementById('searchInput').value = '';
+            
+            renderProducts('allProducts', filtered);
+            renderCategories();
+            
+            document.getElementById('productsTitle').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            let filtered = products;
+            
+            if (selectedCategory) {
+                filtered = filtered.filter(p => p.category === selectedCategory);
+            }
+            
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) || 
+                    p.category.toLowerCase().includes(searchTerm) ||
+                    p.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            const title = document.getElementById('productsTitle');
+            if (searchTerm) {
+                title.textContent = `Search Results (${filtered.length})`;
+                document.getElementById('resetBtn').style.display = 'block';
+            } else if (selectedCategory) {
+                title.textContent = selectedCategory;
+            } else {
+                title.textContent = 'All Products';
+                document.getElementById('resetBtn').style.display = 'none';
+            }
+
+            renderProducts('allProducts', filtered);
+        }
+
+        function resetFilters() {
+            selectedCategory = null;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('productsTitle').textContent = 'All Products';
+            document.getElementById('resetBtn').style.display = 'none';
+            document.getElementById('breadcrumb').innerHTML = '<span>All Products</span>';
+            renderProducts('allProducts', products);
+            renderCategories();
+        }
+
+        // ============ PRODUCT MODAL (FIXED) ============
+        function openProductModal(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            quantity = 1;
+            
+            if (!selectedProduct) return;
+
+            const content = document.getElementById('productDetailContent');
+            
+            // FIXED: Use selectedProduct.image instead of icon
+            content.innerHTML = `
+                <div class="product-detail-image">
+                    ${selectedProduct.image 
+                        ? `<img src="${selectedProduct.image}" alt="${selectedProduct.name}">` 
+                        : `<div style="font-size: 100px;">📦</div>`}
+                </div>
+                <div class="product-detail-info">
+                    <h3>${selectedProduct.name}</h3>
+                    <p class="category-tag">${selectedProduct.category}</p>
+                    <p class="description">${selectedProduct.description}</p>
+                    <p class="price">$${selectedProduct.price}</p>
+                    <div class="discount-tag">${selectedProduct.discount}</div>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="changeQuantity(-1)">−</button>
+                        <span class="quantity-display" id="quantityDisplay">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                    <p class="total-price">Total: $<span id="totalPrice">${selectedProduct.price}</span></p>
+                    <button class="order-btn" onclick="placeOrder()">🛒 Place Order</button>
+                </div>
+            `;
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function changeQuantity(delta) {
+            quantity = Math.max(1, Math.min(10, quantity + delta));
+            document.getElementById('quantityDisplay').textContent = quantity;
+            document.getElementById('totalPrice').textContent = (selectedProduct.price * quantity).toFixed(2);
+        }
+
+        // ============ ORDER FUNCTIONS ============
+        function placeOrder() {
+            if (!currentUser) {
+                closeModal('productModal');
+                openLoginModal();
+                showToast('⚠️ Please login to place an order!', 'warning');
+                return;
+            }
+
+            const orderNumber = 'WH' + Date.now().toString().slice(-8);
+            const total = (selectedProduct.price * quantity).toFixed(2);
+
+            document.getElementById('orderDetails').innerHTML = `
+                <p><strong>Order Number:</strong> #${orderNumber}</p>
+                <p><strong>Product:</strong> ${selectedProduct.name}</p>
+                <p><strong>Quantity:</strong> ${quantity}</p>
+                <p><strong>Total Amount:</strong> $${total}</p>
+                <p><strong>Customer:</strong> ${currentUser.name}</p>
+                <p><strong>Email:</strong> ${currentUser.email}</p>
+                <p><strong>Estimated Delivery:</strong> 5-7 Business Days</p>
+            `;
+
+            closeModal('productModal');
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        function closeSuccessAndReset() {
+            closeModal('successModal');
+            selectedProduct = null;
+            quantity = 1;
+        }
+
+        // ============ MODAL FUNCTIONS ============
+        function openLoginModal() {
+            clearLoginErrors();
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchToSignup() {
+            closeModal('loginModal');
+            clearSignupErrors();
+            document.getElementById('signupModal').classList.add('active');
+        }
+
+        function switchToLogin() {
+            closeModal('signupModal');
+            clearLoginErrors();
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        // ============ SUCCESS ANIMATION ============
+        function showSuccessAnimation(userName) {
+            const overlay = document.createElement('div');
+            overlay.className = 'success-animation-overlay';
+            
+            const colors = ['#f43f5e', '#ec4899', '#a855f7', '#3b82f6', '#10b981', '#f59e0b'];
+            let confettiHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const left = Math.random() * 100;
+                const delay = Math.random() * 0.5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                confettiHTML += `<div class="confetti" style="left: ${left}%; background: ${color}; animation-delay: ${delay}s;"></div>`;
+            }
+            
+            overlay.innerHTML = `
+                ${confettiHTML}
+                <div class="success-animation-content">
+                    <div class="success-animation-icon">🎉</div>
+                    <div class="success-animation-text">Welcome${userName ? ', ' + userName : ''}!</div>
+                    <div class="success-animation-subtext">✅ Login Successful! You're all set to shop</div>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            setTimeout(() => {
+                overlay.style.animation = 'fadeIn 0.3s ease-out reverse';
+                setTimeout(() => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                }, 300);
+            }, 2500);
+        }
+
+        // ============ TOAST NOTIFICATION ============
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('toast-show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+                setTimeout(() => {
+                    if (document.body.contains(toast)) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // ============ VALIDATION HELPERS ============
+        function clearLoginErrors() {
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginEmailError').textContent = '';
+            document.getElementById('loginPasswordError').textContent = '';
+            document.getElementById('loginEmail').classList.remove('input-error');
+            document.getElementById('loginPassword').classList.remove('input-error');
+        }
+
+        function clearSignupErrors() {
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupNameError').textContent = '';
+            document.getElementById('signupEmailError').textContent = '';
+            document.getElementById('signupPasswordError').textContent = '';
+            document.getElementById('signupName').classList.remove('input-error');
+            document.getElementById('signupEmail').classList.remove('input-error');
+            document.getElementById('signupPassword').classList.remove('input-error');
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // ============ AUTHENTICATION (FIXED) ============
+        function handleLogin() {
+            // Clear previous errors
+            document.getElementById('loginEmailError').textContent = '';
+            document.getElementById('loginPasswordError').textContent = '';
+            document.getElementById('loginEmail').classList.remove('input-error');
+            document.getElementById('loginPassword').classList.remove('input-error');
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            let isValid = true;
+
+            // Validate Email
+            if (!email) {
+                document.getElementById('loginEmailError').textContent = 'Email is required';
+                document.getElementById('loginEmail').classList.add('input-error');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                document.getElementById('loginEmailError').textContent = 'Please enter a valid email';
+                document.getElementById('loginEmail').classList.add('input-error');
+                isValid = false;
+            }
+
+            // Validate Password
+            if (!password) {
+                document.getElementById('loginPasswordError').textContent = 'Password is required';
+                document.getElementById('loginPassword').classList.add('input-error');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            const users = JSON.parse(localStorage.getItem('woodenHomeUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('woodenHomeCurrentUser', JSON.stringify(user));
+                closeModal('loginModal');
+                updateAuthUI();
+                
+                // Show success animation with emoji
+                showSuccessAnimation(user.name);
+                
+                // Clear form
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            } else {
+                document.getElementById('loginPasswordError').textContent = 'Invalid email or password';
+                document.getElementById('loginPassword').classList.add('input-error');
+            }
+        }
+
+        function handleSignup() {
+            // Clear previous errors
+            document.getElementById('signupNameError').textContent = '';
+            document.getElementById('signupEmailError').textContent = '';
+            document.getElementById('signupPasswordError').textContent = '';
+            document.getElementById('signupName').classList.remove('input-error');
+            document.getElementById('signupEmail').classList.remove('input-error');
+            document.getElementById('signupPassword').classList.remove('input-error');
+
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            
+            let isValid = true;
+
+            // Validate Name
+            if (!name) {
+                document.getElementById('signupNameError').textContent = 'Name is required';
+                document.getElementById('signupName').classList.add('input-error');
+                isValid = false;
+            } else if (name.length < 2) {
+                document.getElementById('signupNameError').textContent = 'Name must be at least 2 characters';
+                document.getElementById('signupName').classList.add('input-error');
+                isValid = false;
+            }
+
+            // Validate Email
+            if (!email) {
+                document.getElementById('signupEmailError').textContent = 'Email is required';
+                document.getElementById('signupEmail').classList.add('input-error');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                document.getElementById('signupEmailError').textContent = 'Please enter a valid email';
+                document.getElementById('signupEmail').classList.add('input-error');
+                isValid = false;
+            }
+
+            // Validate Password
+            if (!password) {
+                document.getElementById('signupPasswordError').textContent = 'Password is required';
+                document.getElementById('signupPassword').classList.add('input-error');
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('signupPasswordError').textContent = 'Password must be at least 6 characters';
+                document.getElementById('signupPassword').classList.add('input-error');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            const users = JSON.parse(localStorage.getItem('woodenHomeUsers') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                document.getElementById('signupEmailError').textContent = 'An account with this email already exists';
+                document.getElementById('signupEmail').classList.add('input-error');
+                return;
+            }
+
+            const newUser = { name, email, password, id: Date.now() };
+            users.push(newUser);
+            localStorage.setItem('woodenHomeUsers', JSON.stringify(users));
+
+            currentUser = newUser;
+            localStorage.setItem('woodenHomeCurrentUser', JSON.stringify(newUser));
+            
+            closeModal('signupModal');
+            updateAuthUI();
+            
+            // Show success animation with emoji
+            showSuccessAnimation(name);
+            
+            // Clear form
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('woodenHomeCurrentUser');
+            updateAuthUI();
+            showToast('😕  You have been logged out successfully!', 'info');
+        }
+
+        function checkAuth() {
+            const savedUser = localStorage.getItem('woodenHomeCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateAuthUI();
+            }
+        }
+
+        function updateAuthUI() {
+            const authSection = document.getElementById('authSection');
+            
+            if (currentUser) {
+                const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                authSection.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${initials}</div>
+                        <span>Hi, ${currentUser.name.split(' ')[0]}</span>
+                        <button class="logout-btn" onclick="logout()">Logout</button>
+                    </div>
+                `;
+            } else {
+                authSection.innerHTML = `
+                    <span class="login-link" onclick="openLoginModal()">Login / Signup</span>
+                `;
+            }
+        }
+
+        // ============ UTILITIES ============
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollBtn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Enter key support for login/signup
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (document.getElementById('loginModal').classList.contains('active')) {
+                    handleLogin();
+                } else if (document.getElementById('signupModal').classList.contains('active')) {
+                    handleSignup();
+                }
+            }
+        });
+
+        // Initialize on page load
+        checkAuth();
+    </script>
+
+</body>
+</html>
